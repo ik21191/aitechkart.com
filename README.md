@@ -52,8 +52,72 @@ To enable `PDO MySql` extension in your `php`, follow below steps.
 iniextension=pdo_mysql
 ```
 
-## Build using tailwind
-### TODO
+## Front End Technologies - Tailwind CSS & PostCSS Setup Guide
+### Overview
+This README provides a complete guide for installing, configuring, and running Tailwind CSS with PostCSS in your project.
+### Prerequisites & Installation
+#### Step 1: Install Dependencies
+Open your terminal in your project's root folder and run the following command to pull down the packages:
+
+```
+npm install tailwindcss @tailwindcss/postcss postcss
+```
+
+#### Step 2: Configure PostCSS
+Create a configuration file named `postcss.config.mjs` (or `postcss.config.js`) in the root directory of your project. Add the Tailwind PostCSS plugin to it:
+
+```
+export default {
+  plugins: {
+    '@tailwindcss/postcss': {},
+  }
+}
+```
+
+#### Step 3: Import Tailwind into CSS
+Open your main source CSS file (usually named `src/input.css`, `main.css`, or `global.css`) and add a regular CSS `@import` line right at the top:
+
+```
+@import "tailwindcss";
+```
+
+#### Step 4: Run Build Process / Development Server
+Start up your project's development server or build watcher to compile your styles:
+
+```
+npm run dev
+```
+Manual Build Setup with PostCSS CLI
+If you are running Tailwind CSS manually using PostCSS without a build tool like Vite or Webpack, follow this exact setup to automate your manual build:
+
+1. Install PostCSS CLI
+Run this command in your terminal to install the command-line interface for PostCSS as a development dependency:
+
+```
+npm install -D postcss-cli
+```
+
+2. Folder Structure
+Ensure your project files are organized so the script knows where to look. A standard layout includes:
+
+**src/input.css:** Where you write your custom styles and add @import "tailwindcss";.
+
+**dist/output.css:** The final, compiled CSS file that your HTML links to.
+
+3. Configure `package.json` Scripts
+Open your `package.json` file. Replace or add the following lines inside your `scripts` block:
+
+```
+"scripts": {
+    "build:css": "postcss src/input.css -o dist/output.css",
+    "watch:css": "postcss src/input.css -o dist/output.css --watch"
+}
+```
+
+### 4. Run the Compiler
+You now have two commands available depending on what you are doing:
+* **For Development:** Run `npm run watch:css`. This keeps the terminal active, watches your files for changes, and recompiles instantly.
+* **For Production:** Run `npm run build:css`. This compiles your final CSS file a single time.
 
 ### For gradient color grid
 

@@ -1,4 +1,4 @@
-<section id="contact" class="py-7 dark:bg-slate-900 lg:py-24 border-t border-slate-200">
+<section id="contact" class="py-20 dark:bg-slate-900 lg:py-24 border-t border-slate-200">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         <!-- Section Header -->
